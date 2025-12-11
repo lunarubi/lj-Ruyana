@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LJ's Café — A Taste of Nature</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --leaf: #7A9A68;
+      --bamboo: #EADFCB;
+      --sand: #F8F4EC;
+      --coffee: #6B4F3A;
+      --char: #2B2B2B;
+      --cream: #FFFDF8;
+      --radius: 16px;
+      --max-width: 1100px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Poppins, system-ui, Segoe UI, Arial;
+      color: var(--char);
+      background: linear-gradient(180deg, var(--sand), var(--cream)), url('https://www.transparenttextures.com/patterns/palm-leaves.png');
+      background-size: cover;
+      background-attachment: fixed;
+      line-height: 1.5;
+    }
+
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 28px; }
+
+    /* 🌿 Header */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px;
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.6);
+      border-bottom: 1px solid rgba(255,255,255,0.4);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      border-radius: 0 0 16px 16px;
+    }
+
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo .mark {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--leaf), var(--coffee));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cream); font-weight: 700; font-family: "Playfair Display", serif;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    nav { display: flex; gap: 18px; align-items: center; }
+    nav a {
+      text-decoration: none; color: var(--char); font-weight: 600;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--leaf); }
+
+    .btn {
+      padding: 10px 18px; border-radius: var(--radius);
+      border: none; cursor: pointer; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--leaf); color: white; }
+    .btn-ghost { background: transparent; border: 2px solid var(--leaf); color: var(--leaf); }
+    .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    /* 🌴 Hero Section */
+    .hero {
+      display: grid; grid-template-columns: 1fr 420px;
+      gap: 24px; align-items: center;
+      margin: 60px 0 40px;
+    }
+    .hero-left h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 44px; color: var(--coffee);
+      margin-bottom: 12px;
+    }
+    .hero-left p { margin-bottom: 20px; color: #4d4d4d; }
+    .hero-right {
+      border-radius: 20px; overflow: hidden;
+      background: url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;
+      min-height: 320px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    /* 🍃 About Section */
+    .about-section {
+      text-align: center;
+      padding: 50px 20px;
+      background: rgba(255,255,255,0.9);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      margin-bottom: 50px;
+    }
+    .about-section h2 {
+      font-family: "Playfair Display", serif;
+      color: var(--coffee);
+      margin-bottom: 12px;
+    }
+    .about-section p {
+      max-width: 800px;
+      margin: 0 auto;
+      color: #555;
+      font-size: 16px;
+    }
+
+    /* ☕ Menu */
+    .menu-section {
+      background: rgba(255,255,255,0.9);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      padding: 30px; margin-bottom: 50px;
+      background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+    }
+
+    .menu-section h2 {
+      text-align: center; margin-bottom: 10px;
+      font-family: "Playfair Display", serif; color: var(--coffee);
+    }
+    .menu-section p { text-align: center; color: #666; margin-bottom: 20px; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bamboo);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card img { width: 100%; height: 180px; object-fit: cover; }
+    .card h3 { text-align: center; margin: 10px 0; color: var(--coffee); }
+    .menu-item {
+      display: flex; justify-content: space-between;
+      padding: 6px 16px; border-top: 1px dashed rgba(0,0,0,0.05);
+    }
+
+    /* 📸 Gallery */
+    .gallery-section { margin: 60px 0; }
+    .gallery-section h2 {
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      color: var(--coffee);
+      margin-bottom: 20px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .gallery img {
+      width: 100%; height: 200px; object-fit: cover;
+      border-radius: var(--radius);
+      transition: transform 0.5s, filter 0.5s, box-shadow 0.5s;
+      display: block;
+    }
+    .gallery img:hover {
+      transform: scale(1.08);
+      filter: brightness(1.1);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* 📞 Contact Section */
+    .contact-section {
+      background: rgba(255,255,255,0.9);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      padding: 40px;
+      margin: 50px 0;
+    }
+    .contact-section h2 {
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      color: var(--coffee);
+      margin-bottom: 20px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+    .contact-info {
+      font-size: 15px; color: #444;
+    }
+    .contact-info p { margin-bottom: 8px; }
+    form input, form textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid #ccc; margin-bottom: 10px; font-family: inherit;
+    }
+    form button { width: 100%; }
+    iframe {
+      width: 100%;
+      height: 250px;
+      border-radius: 12px;
+      border: none;
+    }
+
+    /* 🌱 Fade-in Animation */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 1s ease-out, transform 1s ease-out; }
+    .fade-in.appear { opacity: 1; transform: translateY(0); }
+
+    /* 📱 Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    footer { text-align: center; padding: 28px 0 40px; color: #5a5a5a; font-size: 14px; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <div class="mark">LJ</div>
+      <div>
+        <div style="font-weight:700">LJ's Café</div>
+        <div style="color:#666;font-size:13px;">Coffee • Pastries • Local Comfort</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-ghost">Order</button>
+      <button class="btn btn-primary">Reserve</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- 🌴 Hero -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Welcome to LJ’s Café</h1>
+        <p>Discover the taste of home — your tropical hideaway in Cantilan. Enjoy handcrafted coffee, fresh pastries, and a cozy atmosphere surrounded by nature and community.</p>
+        <button class="btn btn-primary">Explore Menu</button>
+      </div>
+      <div class="hero-right fade-in"></div>
+    </section>
+
+    <!-- 🍃 About -->
+    <section id="about" class="about-section fade-in">
+      <h2>About LJ’s Café</h2>
+      <p>LJ’s Café is your cozy tropical retreat in the heart of Cantilan, where the aroma of freshly brewed coffee meets the warmth of local hospitality.  
+      We’re passionate about serving handcrafted drinks, homemade pastries, and hearty meals that bring comfort to every bite. Whether you’re catching up with friends, relaxing after a long day, or simply craving good food in a natural setting, LJ’s Café welcomes you with open arms and a cup of warmth.</p>
+    </section>
+
+    <!-- ☕ Menu -->
+    <section id="menu" class="menu-section fade-in">
+      <h2>Featured Menu</h2>
+      <p>Enjoy our local favorites made fresh daily — brewed with love in the heart of Cantilan.</p>
+      <div class="card-grid">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop" alt="Coffee">
+          <h3>Coffee & Drinks</h3>
+          <div class="menu-item"><span>Brewed Coffee</span><strong>₱75</strong></div>
+          <div class="menu-item"><span>Iced Coffee</span><strong>₱40</strong></div>
+          <div class="menu-item"><span>Hot Chocolate</span><strong>₱55</strong></div>
+          <div class="menu-item"><span>Buko Shake</span><strong>₱80</strong></div>
+          <div class="menu-item"><span>Halo-halo</span><strong>₱80</strong></div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=800&auto=format&fit=crop" alt="Pastries">
+          <h3>Breads & Snacks</h3>
+          <div class="menu-item"><span>Pan de Sal (4 pcs)</span><strong>₱25</strong></div>
+          <div class="menu-item"><span>Banana Cue</span><strong>₱15</strong></div>
+          <div class="menu-item"><span>Fries</span><strong>₱50</strong></div>
+          <div class="menu-item"><span>Cheese Bread</span><strong>₱30</strong></div>
+          <div class="menu-item"><span>Leche Flan</span><strong>₱30</strong></div>
+        </div>
+
+        <div class="card">
+          <img src="c:\Users\User\Downloads\b7a39f7f-7045-4cf1-8bc3-1608a88aafa7.jpg" alt="Meals">
+          <h3>Meals & Specials</h3>
+          <div class="menu-item"><span>Silog Meals</span><strong>₱60</strong></div>
+          <div class="menu-item"><span>Chicken with rice</span><strong>₱55</strong></div>
+          <div class="menu-item"><span>Lumpiang Shanghai</span><strong>₱60</strong></div>
+          <div class="menu-item"><span>Native Kakanin</span><strong>₱80</strong></div>
+          <div class="menu-item"><span>Pastil</span><strong>₱80</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 📸 Gallery -->
+    <section id="gallery" class="gallery-section fade-in">
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=800&auto=format&fit=crop" alt="Coffee cup on wooden table">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop" alt="Barista pouring latte art">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=800&auto=format&fit=crop" alt="Outdoor café setup">
+      </div>
+    </section>
+
+    <!-- 📞 Contact -->
+    <section id="contact" class="contact-section fade-in">
+      <h2>Contact Us</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p><strong>📍 Address:</strong> Purok 6A Lininti-an, Cantilan, Surigao del Sur</p>
+          <p><strong>📞 Phone:</strong> 0950 953 5863</p>
+          <p><strong>📧 Email:</strong> hello@ljscafe.ph</p>
+          <p><strong>🕒 Hours:</strong> 9:00 AM – 10:00 PM</p>
+
+          <form>
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Your Email" required />
+            <textarea rows="4" placeholder="Your Message..." required></textarea>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+          </form>
+        </div>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31822.774726591005!2d126.3315!3d9.3353!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3306a88c3333b2e5%3A0xccc3df77e7a2d81c!2sCantilan%2C%20Surigao%20del%20Sur!5e0!3m2!1sen!2sph!4v1707080000000!5m2!1sen!2sph"
+          allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    © 2025 LJ’s Café · Tropical Comfort in Cantilan 🌴
+  </footer>
+
+  <!-- 🌿 Scroll Animation Script -->
+  <script>
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -20px 0px" };
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('appear');
+        observer.unobserve(entry.target);
+      });
+    }, appearOptions);
+    faders.forEach(fader => appearOnScroll.observe(fader));
+  </script>
+</body>
+</html>
